@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09070b"><title>RED X STORE</title>
+<style>
+:root{--red:#ff3155;--red2:#a80d37;--bg:#09070b;--panel:#171019;--line:#4a2335;--muted:#b9aab5;--txt:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#4a1226 0,transparent 50%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;padding-bottom:96px;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 28px,640px);margin:0 auto;padding:18px 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0b080df0;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.5px;font-size:14px}
+.logo{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#ff3155,#7d0c2b);clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);font-weight:900;font-size:24px}
+.brand i,em{font-style:normal;color:#ff4968}
+.chip{font-size:12px;padding:8px 11px;border:1px solid #5a2a3f;border-radius:11px;background:#20131d}
+h1,h2,h3{margin:0}
+.card{background:linear-gradient(145deg,#22151f,#110c13);border:1px solid #5a2a3f;border-radius:22px;padding:18px;box-shadow:0 18px 50px #0009,0 0 26px #ff315514;margin-top:16px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.btn{width:100%;padding:15px;border-radius:13px;background:linear-gradient(100deg,#ff3155,#a70d37);font-weight:900;letter-spacing:.5px;box-shadow:0 8px 26px #ff315544;margin-top:14px}
+.btn.alt{background:#28131e;border:1px solid #79334b;box-shadow:none}
+.btn.sm{width:auto;padding:9px 16px;margin:0;font-size:12px;border-radius:10px}
+label{display:block;font-size:12px;color:#eadde5;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #593044;background:#0b080d;color:#fff;outline:none}
+input:focus{border-color:#ff4968;box-shadow:0 0 0 3px #ff315526}
+.tabs{display:flex;background:#0d0910;border:1px solid #38212e;border-radius:12px;padding:4px;margin-bottom:6px}
+.tabs button{flex:1;padding:11px;border-radius:9px;color:#ad9ba7;font-weight:800}
+.tabs .on{background:linear-gradient(100deg,#f32b50,#9d1238);color:#fff}
+/* auth */
+#auth .wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(46px,14vw,76px);font-weight:900;line-height:.95;letter-spacing:-2px;text-align:center;margin:8px 0}
+.big em{text-shadow:0 0 30px #ff3155}
+.xmark{width:92px;height:92px;margin:0 auto;border:2px solid #ff4968;border-radius:50%;display:grid;place-items:center;font-size:58px;font-weight:900;color:#ff4968;text-shadow:0 0 22px #ff3155;box-shadow:0 0 34px #ff315555,inset 0 0 24px #ff315533}
+.pin{display:flex;justify-content:center;gap:10px;margin:14px 0}
+/* home */
+.hero{display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:22px;border:1px solid #67273e;border-radius:22px;background:radial-gradient(circle at 80% 45%,#7a1a3d,#25101e 50%,#120d14)}
+.hero h2{font-size:36px;line-height:1;margin:8px 0 6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{display:grid;gap:4px;text-align:left;padding:15px;background:#1b111b;border:1px solid #4a2536;border-radius:17px}
+.tile span{font-size:26px}.tile b{font-size:14px}.tile small,.room small{font-size:11px;color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}
+.sec h3{font-size:17px}.sec span{font-size:10px;letter-spacing:1px;color:#ff657f}
+/* rooms */
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:36px;height:36px;border-radius:10px;background:#28131e;border:1px solid #79334b;font-size:20px}
+.seg{display:flex;background:#0d0910;border:1px solid #38212e;border-radius:10px;padding:3px}
+.seg button{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:800;color:#ad9ba7}
+.seg .on{background:#a7193b;color:#fff}
+.room{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #3b2532}
+.room:last-child{border:0}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#ff3155,#68132d);border:1px solid #ff7188;flex-shrink:0}
+.room>div{flex:1;min-width:0}.room b{font-size:14px}.room small{display:block;margin-top:3px}
+.lock{font-size:10px;color:#ffc65a}
+/* room inside */
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.seat{display:grid;justify-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.seat .av{width:54px;height:54px;border-radius:50%}
+.seat.empty .av{background:#1b111b;border:1px dashed #5a2a3f;color:#5a2a3f}
+.seat.talk .av{box-shadow:0 0 0 3px #ff3155,0 0 22px #ff3155}
+.chat{height:170px;overflow-y:auto;background:#0b080d;border:1px solid #38212e;border-radius:14px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.chat b{color:#ff8399}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.game-grid button{display:grid;justify-items:center;gap:8px;padding:18px 4px;border-radius:14px;background:#251521;border:1px solid #543044;font-size:26px}
+.game-grid b{font-size:11px}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));background:#100b12f4;border-top:1px solid #4a2536;backdrop-filter:blur(14px)}
+nav button{display:grid;justify-items:center;gap:3px;font-size:19px;opacity:.6;min-width:56px}
+nav small{font-size:9px;color:var(--muted)}
+nav .on{opacity:1}nav .on small{color:#ff8399}
+nav .mid{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,#ff3155,#8e0d30);box-shadow:0 0 24px #ff3155aa;opacity:1;align-content:center}
+nav .mid small{color:#fff}
+#toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);max-width:90%;padding:11px 15px;border-radius:11px;background:#e72c50;color:#fff;font-size:13px;text-align:center;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+
+/* games */
+.gtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin-top:9px;border-radius:13px;background:#1b111b;border:1px solid #543044;font-size:14px}
+.opt.ok{background:#124a2a;border-color:#2fe07a}
+.opt.bad{background:#5a1224;border-color:#ff3155}
+.bar{height:6px;background:#2a1822;border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3155,#ff8a5c);transition:width .3s}
+.qq{font-size:18px;font-weight:800;line-height:1.4;margin-top:6px}
+.board{display:grid;grid-template-columns:repeat(15,1fr);gap:1px;background:#2a1822;border:2px solid #5a2a3f;border-radius:10px;overflow:hidden;aspect-ratio:1/1;margin:10px 0}
+.board div{background:#150e16;display:grid;place-items:center;font-size:10px;position:relative}
+.board .path{background:#241420}
+.board .rh{background:#a80d37}.board .gh{background:#0f7a3c}.board .yh{background:#b58a00}.board .bh{background:#1d4fb5}
+.board .cen{background:radial-gradient(circle,#ff3155,#3a0b1a)}
+.tok{position:absolute;width:80%;height:80%;border-radius:50%;border:2px solid #fff;z-index:2;box-shadow:0 0 8px #000}
+.dice{width:64px;height:64px;border-radius:16px;background:#fff;color:#111;font-size:36px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 22px #ff315577}
+.dice.roll{animation:sh .5s}
+@keyframes sh{0%{transform:rotate(0)}25%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}75%{transform:rotate(-15deg)}100%{transform:rotate(0)}}
+.gift-fx{position:fixed;inset:0;display:grid;place-items:center;font-size:110px;pointer-events:none;z-index:30;animation:pop 1.3s forwards}
+@keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.15);opacity:1}80%{opacity:1}100%{transform:scale(1.5) translateY(-60px);opacity:0}}
+.lb{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #3b2532}
+.lb:last-child{border:0}.lb .no{width:24px;font-weight:900;color:#ff8399}
+.lb>div:nth-child(3){flex:1}
+.vip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#3a1c05;color:#ffc65a;border:1px solid #7a5217}
+</style></head>
+<body>
+
+<!-- AUTH -->
+<section id="auth"><div class="wrap">
+ <div class="xmark">X</div>
+ <h1 class="big">RED <em>X</em><br>STORE</h1>
+ <p class="sub" style="text-align:center">Play · Party · Voice · Connect</p>
+ <div class="card">
+  <div class="tabs"><button class="on" data-m="login">LOGIN</button><button data-m="register">REGISTER</button></div>
+  <div id="s1">
+   <label>ईमेल</label><input id="idn" type="email" autocomplete="username" placeholder="aap@gmail.com">
+   <label>पासवर्ड</label><input id="pw" type="password" placeholder="कम से कम 8 अक्षर">
+   <button class="btn" id="getOtp">LOGIN →</button>
+  </div>
+  <div id="s2" hidden>
+   <p class="sub">डेमो मोड: OTP की जगह कोड <b>123456</b> डालें।</p>
+   <label>6 अंकों का OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••">
+   <button class="btn" id="verify">VERIFY &amp; ENTER</button>
+   <button class="btn alt" id="back">← वापस</button>
+  </div>
+  <button class="btn alt" id="guest" hidden>GUEST बनकर जाएँ</button>
+ </div>
+ <p class="sub" style="text-align:center;margin-top:16px;font-size:11px">YOUR GAME. YOUR WORLD.</p>
+</div></section>
+
+<!-- APP -->
+<div id="app" hidden>
+<header class="top"><div class="brand"><span class="logo">X</span><span>RED <i>X</i> STORE</span></div><div><span class="chip">🪙 <b class="coins">2,500</b></span></div></header>
+
+<main class="wrap">
+ <section class="scr" id="home">
+  <div class="hero"><div><span class="sub" style="font-size:10px;letter-spacing:2px">RED X COMMUNITY</span><h2>Find your<br><em>CREW.</em></h2><p class="sub">Play together. Make moments.</p><button class="btn sm" data-go="rooms">EXPLORE ROOMS →</button></div><div class="xmark" style="width:84px;height:84px;font-size:50px;flex-shrink:0">X</div></div>
+  <div class="sec"><h3>Quick Access</h3><span id="hello">GUEST</span></div>
+  <div class="tiles">
+   <button class="tile" data-go="rooms"><span>🎙️</span><b>Party Rooms</b><small>Voice hangout</small></button>
+   <button class="tile" data-go="games"><span>🎮</span><b>Games</b><small>Play together</small></button>
+   <button class="tile" data-go="gifts"><span>🎁</span><b>Gifts</b><small>Send surprises</small></button>
+   <button class="tile" data-go="profile"><span>👤</span><b>Profile</b><small>Your account</small></button>
+  </div>
+  <div class="sec"><h3>Trending Rooms</h3><span>● DEMO</span></div>
+  <div class="card" style="margin-top:0" id="homeRooms"></div>
+ </section>
+
+ <section class="scr" id="rooms" hidden>
+  <div class="card" style="margin-top:0">
+   <h3>Create a Room</h3>
+   <label>रूम का नाम</label><input id="rname" maxlength="24" placeholder="मेरा रूम">
+   <label>Max Players</label>
+   <div class="stepper"><button id="minus">−</button><b id="maxn" style="font-size:20px;min-width:24px;text-align:center">8</b><button id="plus">+</button><span class="sub">2–8</span></div>
+   <label>Visibility</label>
+   <div class="seg" id="vis"><button class="on" data-v="Public">PUBLIC</button><button data-v="Private">PRIVATE</button></div>
+   <button class="btn" id="create">CREATE ROOM</button>
+  </div>
+  <div class="sec"><h3>Public Rooms</h3><span>● DEMO</span></div>
+  <div class="card" style="margin-top:0" id="roomList"></div>
+ </section>
+
+ <section class="scr" id="room" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><h3 id="rtitle"></h3><span class="sub" id="rmeta"></span></div><button class="btn sm alt" id="leave">LEAVE</button></div>
+  <div class="seats" id="seats"></div>
+  <div style="display:flex;gap:8px"><button class="btn sm" id="mic" style="flex:1;padding:13px">🎤 माइक चालू करें</button><button class="btn sm alt" id="rgift" style="flex:1;padding:13px">🌹 Rose · 100</button></div>
+  <div class="card" style="margin-top:14px;padding:12px"><div class="chat" id="chat"></div>
+   <div class="row"><input id="msg" placeholder="मैसेज लिखें…" maxlength="120"><button class="btn sm" id="send">SEND</button></div></div>
+  <p class="sub" style="font-size:11px;margin-top:10px">डेमो: असली voice और दूसरे लोग सर्वर जुड़ने के बाद आएँगे।</p>
+ </section>
+
+ <section class="scr" id="games" hidden>
+  <div id="gmenu"><div class="card" style="margin-top:0"><h3>Mini Games</h3><p class="sub">खेलने के लिए चुनें।</p>
+   <div class="game-grid"><button data-play="quiz">🧠<b>Quiz</b></button><button data-play="ludo">🎲<b>Ludo</b></button><button data-play="spin">🎡<b>Lucky Spin</b></button></div></div>
+   <div class="sec"><h3>Leaderboard</h3><span>TOP PLAYERS</span></div><div class="card" style="margin-top:0" id="lboard"></div></div>
+  <div id="gplay" hidden></div>
+ </section>
+
+ <section class="scr" id="gifts" hidden><div class="card" style="margin-top:0"><h3>Virtual Gifts</h3><p class="sub">डेमो गिफ्ट — असली coins का लेनदेन सर्वर से होगा।</p><div class="game-grid">
+  <button data-gift="100|Rose">🌹<b>Rose · 100</b></button><button data-gift="500|Diamond">💎<b>Diamond · 500</b></button><button data-gift="1000|Rocket">🚀<b>Rocket · 1,000</b></button></div></div></section>
+
+ <section class="scr" id="profile" hidden><div class="card" style="margin-top:0"><h3>My Profile</h3>
+  <div style="display:flex;align-items:center;gap:12px;margin:16px 0"><div class="av" id="pav">RX</div><div><b id="pname">Guest</b><div class="sub">Demo profile · VIP 0</div></div></div>
+  <p>Demo Coins: <b class="coins">2,500</b></p>
+  <button class="btn alt" id="addc" hidden>+500 DEMO COINS</button>
+  <button class="btn alt" id="logout">LOGOUT</button></div></section>
+</main>
+
+<nav>
+ <button data-go="home" class="on">🏠<small>Home</small></button>
+ <button data-go="games">🎮<small>Games</small></button>
+ <button data-go="rooms" class="mid">🎙️<small>Rooms</small></button>
+ <button data-go="gifts">🎁<small>Gifts</small></button>
+ <button data-go="profile">👤<small>Profile</small></button>
+</nav>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={coins:2500,name:"Guest",max:8,vis:"Public",room:null,mic:false};
+try{const c=parseInt(localStorage.getItem("rx_coins"),10);if(c>=0)S.coins=c}catch(e){}
+let rooms=[{n:"Midnight Music",h:"Alex",c:5,m:8},{n:"Chill and Chat",h:"Jai",c:3,m:8},{n:"Red X Lounge",h:"Ray",c:7,m:8},{n:"Ludo Night",h:"Mira",c:2,m:6}];
+const names=["Alex","Jai","Ray","Mira","Sana","Kabir","Zoya"];
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
+function upd(){$$(".coins").forEach(e=>e.textContent=S.coins.toLocaleString("en-IN"));try{localStorage.setItem("rx_coins",S.coins)}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function go(id){$$(".scr").forEach(e=>e.hidden=e.id!==id);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id&&!b.classList.contains("mid")));scrollTo(0,0)}
+function enter(name){S.name=name;$("#auth").hidden=true;$("#app").hidden=false;$("#hello").textContent=name.toUpperCase().slice(0,16);$("#pname").textContent=name;$("#pav").textContent=name.slice(0,2).toUpperCase();renderRooms();upd();go("home")}
+function rowHtml(r,i){return `<div class="room"><div class="av">${esc(r.n.slice(0,1))}</div><div><b>${esc(r.n)}</b><small>Host: ${esc(r.h)} · ${r.c}/${r.m} ${r.p?'<span class="lock">🔒 Private</span>':""}</small></div><button class="btn sm" data-join="${i}">JOIN</button></div>`}
+function renderRooms(){const pub=rooms.map((r,i)=>[r,i]).filter(x=>!x[0].p);$("#roomList").innerHTML=pub.map(x=>rowHtml(x[0],x[1])).join("");$("#homeRooms").innerHTML=pub.slice(0,3).map(x=>rowHtml(x[0],x[1])).join("")}
+function join(i){const r=rooms[i];if(!r)return;if(r.c>=r.m){toast("रूम भरा हुआ है।");return}S.room=r;if(!r.joined){r.c++;r.joined=1}S.mic=false;$("#rtitle").textContent=r.n;$("#chat").innerHTML="";say("Red X","स्वागत है, "+S.name+"!");draw();go("room")}
+function draw(){const r=S.room;$("#rmeta").textContent=`${r.c}/${r.m} लोग · Host ${r.h}`;let h="";for(let k=0;k<r.m;k++){const me=k===r.c-1,nm=me?S.name:(k<r.c?(k===0?r.h:names[k%names.length]):"खाली");h+=`<div class="seat ${k>=r.c?"empty":""} ${me&&S.mic?"talk":""}"><div class="av">${k<r.c?esc(nm.slice(0,2).toUpperCase()):"+"}</div>${esc(nm.slice(0,8))}</div>`}$("#seats").innerHTML=h;$("#mic").textContent=S.mic?"🔴 माइक बंद करें":"🎤 माइक चालू करें"}
+function say(w,t){const c=$("#chat");c.insertAdjacentHTML("beforeend",`<div><b>${esc(w)}:</b> ${esc(t)}</div>`);c.scrollTop=c.scrollHeight}
+function gift(n,name){if(S.coins<n){toast("Demo coins कम हैं।");return false}S.coins-=n;upd();toast(name+" गिफ्ट भेजा (डेमो)");return true}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go){go(b.dataset.go);return}
+ if(b.dataset.m){mode=b.dataset.m;$("#getOtp").textContent=b.dataset.m==="register"?"REGISTER →":"LOGIN →";return}if(0){$$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));$("#getOtp").textContent=b.dataset.m==="register"?"अकाउंट बनाएँ · OTP भेजें →":"OTP भेजें →";return}
+ if(b.dataset.join!==undefined){join(+b.dataset.join);return}
+ if(b.dataset.t){toast(b.dataset.t);return}
+ if(b.dataset.gift){const[n,nm]=b.dataset.gift.split("|");gift(+n,nm);return}
+ if(b.dataset.v){S.vis=b.dataset.v;$$("#vis button").forEach(x=>x.classList.toggle("on",x===b))}
+});
+$("#getOtp").onclick=()=>{const id=$("#idn").value.trim(),pw=$("#pw").value;
+ if(!id||!pw){toast("मोबाइल/ईमेल और पासवर्ड दोनों भरें।");return}
+ if(pw.length<8){toast("पासवर्ड कम से कम 8 अक्षर का रखें।");return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)&&!/^\+?[0-9][0-9\s-]{7,14}$/.test(id)){toast("सही ईमेल या मोबाइल नंबर डालें।");return}
+ $("#s1").hidden=true;$("#s2").hidden=false;$("#guest").hidden=true};
+$("#back").onclick=()=>{$("#s1").hidden=false;$("#s2").hidden=true;$("#guest").hidden=false};
+$("#verify").onclick=()=>{const c=$("#otp").value.trim();if(!/^\d{6}$/.test(c)){toast("6 अंकों का OTP डालें।");return}
+ if(c!=="123456"){toast("गलत कोड। डेमो कोड: 123456");return}enter($("#idn").value.trim())};
+$("#guest").onclick=()=>enter("Guest");
+$("#minus").onclick=()=>{S.max=Math.max(2,S.max-1);$("#maxn").textContent=S.max};
+$("#plus").onclick=()=>{S.max=Math.min(8,S.max+1);$("#maxn").textContent=S.max};
+$("#create").onclick=()=>{const n=$("#rname").value.trim()||S.name+" का रूम";rooms.unshift({n,h:S.name,c:0,m:S.max,p:S.vis==="Private"});renderRooms();$("#rname").value="";join(0)};
+$("#leave").onclick=()=>{if(S.room){S.room.c=Math.max(0,S.room.c-1);S.room.joined=0;if(S.room.c===0&&S.room.h===S.name)rooms=rooms.filter(r=>r!==S.room)}S.room=null;renderRooms();go("rooms")};
+$("#mic").onclick=()=>{S.mic=!S.mic;draw();toast(S.mic?"माइक चालू (डेमो)":"माइक बंद")};
+$("#rgift").onclick=()=>{if(gift(100,"Rose"))say(S.name,"🌹 Rose भेजा!")};
+function sendMsg(){const m=$("#msg").value.trim();if(!m)return;say(S.name,m);$("#msg").value=""}
+$("#send").onclick=sendMsg;$("#msg").onkeydown=e=>{if(e.key==="Enter")sendMsg()};
+$("#addc").onclick=()=>{S.coins+=500;upd();toast("500 demo coins जोड़े गए।")};
+$("#logout").onclick=()=>{$("#app").hidden=true;$("#auth").hidden=false;$("#back").onclick();$("#otp").value="";$("#pw").value=""};
+
+/* ===== GAMES ===== */
+const QZ=[
+ ["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],1],
+ ["सूरज किस दिशा में उगता है?",["पश्चिम","उत्तर","पूर्व","दक्षिण"],2],
+ ["एक हफ़्ते में कितने दिन होते हैं?",["5","6","7","8"],2],
+ ["ताजमहल किस शहर में है?",["जयपुर","आगरा","लखनऊ","भोपाल"],1],
+ ["भारत का राष्ट्रीय पशु कौन सा है?",["शेर","हाथी","बाघ","मोर"],2],
+ ["पानी का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1],
+ ["क्रिकेट टीम में कितने खिलाड़ी खेलते हैं?",["9","10","11","12"],2],
+ ["इंद्रधनुष में कितने रंग होते हैं?",["5","6","7","8"],2]
+];
+let qs;
+function gmenu(){$("#gmenu").hidden=false;$("#gplay").hidden=true;$("#gplay").innerHTML="";lboard()}
+function lboard(){const L=[["Ray",9800],["Mira",7450],["Kabir",6120],[S.name,S.coins],["Sana",3300]].sort((a,b)=>b[1]-a[1]);
+ $("#lboard").innerHTML=L.map((x,i)=>`<div class="lb"><div class="no">${i+1}</div><div class="av" style="width:38px;height:38px;border-radius:12px;font-size:13px">${esc(x[0].slice(0,2).toUpperCase())}</div><div><b>${esc(x[0])}</b>${x[0]===S.name?' <span class="vip">YOU</span>':""}</div><div>🪙 ${x[1].toLocaleString("en-IN")}</div></div>`).join("")}
+function quiz(){qs={i:0,sc:0,list:[...QZ].sort(()=>Math.random()-.5).slice(0,5)};qshow()}
+function qshow(){const q=qs.list[qs.i];$("#gmenu").hidden=true;const g=$("#gplay");g.hidden=false;
+ g.innerHTML=`<div class="card" style="margin-top:0"><div class="gtop"><b>🧠 Quiz</b><button class="btn sm alt" id="gx">✕ बाहर</button></div>
+ <div class="sub">सवाल ${qs.i+1}/5 · स्कोर ${qs.sc}</div><div class="bar"><i style="width:${qs.i/5*100}%"></i></div>
+ <div class="qq">${esc(q[0])}</div>${q[1].map((o,k)=>`<button class="opt" data-a="${k}">${esc(o)}</button>`).join("")}</div>`;
+ $("#gx").onclick=gmenu;
+ $$("#gplay .opt").forEach(b=>b.onclick=()=>{const a=+b.dataset.a,ok=a===q[2];$$("#gplay .opt").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("ok")});
+  if(!ok)b.classList.add("bad");else qs.sc++;
+  setTimeout(()=>{qs.i++;qs.i<5?qshow():qend()},850)})}
+function qend(){const w=qs.sc*40;
+ $("#gplay").innerHTML=`<div class="card" style="margin-top:0;text-align:center"><div style="font-size:60px">${qs.sc>=4?"🏆":qs.sc>=2?"👏":"💪"}</div><h3>आपका स्कोर ${qs.sc}/5</h3><p class="sub">शाबाश!</p>
+ <button class="btn" id="again">फिर खेलें</button><button class="btn alt" id="gx">वापस</button></div>`;
+ $("#again").onclick=quiz;$("#gx").onclick=gmenu}
+
+/* Ludo race: 2 players, 28-step track, first to finish wins */
+let L;
+const LEN=28;
+function ludo(){L={me:0,bot:0,turn:"me",busy:false,log:"पासा फेंकिए!"};lshow()}
+function lshow(){$("#gmenu").hidden=true;const g=$("#gplay");g.hidden=false;
+ const cells=[];for(let k=0;k<=LEN;k++){const here=[];if(L.me===k)here.push('<span class="tok" style="background:#ff3155"></span>');if(L.bot===k)here.push('<span class="tok" style="background:#3b82f6;transform:translate(6px,6px)"></span>');
+  cells.push(`<div style="aspect-ratio:1;border-radius:8px;background:${k===LEN?"#ff3155":k===0?"#2a1822":"#241420"};display:grid;place-items:center;font-size:10px;position:relative;border:1px solid #3b2532">${k===LEN?"🏁":k||"S"}${here.join("")}</div>`)}
+ g.innerHTML=`<div class="card" style="margin-top:0"><div class="gtop"><b>🎲 Ludo दौड़</b><button class="btn sm alt" id="gx">✕ बाहर</button></div>
+ <div class="sub">🔴 आप: ${L.me}/${LEN} &nbsp; 🔵 Bot: ${L.bot}/${LEN}</div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0">${cells.join("")}</div>
+ <div style="display:flex;align-items:center;gap:14px"><div class="dice" id="dice">🎲</div><div style="flex:1"><div class="sub" id="llog">${L.log}</div><button class="btn sm" id="roll" style="margin-top:8px" ${L.turn!=="me"||L.busy?"disabled":""}>पासा फेंकें</button></div></div></div>`;
+ $("#gx").onclick=gmenu;$("#roll").onclick=()=>roll("me")}
+function roll(who){if(L.busy)return;L.busy=true;const d=1+Math.floor(Math.random()*6);const dc=$("#dice");dc.classList.add("roll");
+ setTimeout(()=>{dc.textContent=d;dc.classList.remove("roll");
+  L[who]=Math.min(LEN,L[who]+d);
+  if(who==="me"&&L.bot===L.me&&L.me>0&&L.me<LEN)L.bot=0; // काटना
+  if(who==="bot"&&L.me===L.bot&&L.bot>0&&L.bot<LEN)L.me=0;
+  L.log=(who==="me"?"आपने ":"Bot ने ")+d+" फेंका";
+  if(L[who]>=LEN){ludoEnd(who);return}
+  L.busy=false;
+  if(d===6){L.log+=" · 6! फिर से चांस";lshow();if(who==="bot")setTimeout(()=>roll("bot"),700);return}
+  L.turn=who==="me"?"bot":"me";
+  lshow();
+  if(L.turn==="bot"){L.busy=true;setTimeout(()=>{L.busy=false;roll("bot")},800)}
+ },520)}
+function ludoEnd(w){const win=w==="me";
+ $("#gplay").innerHTML=`<div class="card" style="margin-top:0;text-align:center"><div style="font-size:60px">${win?"🏆":"😅"}</div><h3>${win?"आप जीत गए!":"Bot जीत गया"}</h3>
+ <button class="btn" id="again">फिर खेलें</button><button class="btn alt" id="gx">वापस</button></div>`;
+ $("#again").onclick=ludo;$("#gx").onclick=gmenu}
+
+/* Lucky spin */
+function spin(){$("#gmenu").hidden=true;const g=$("#gplay");g.hidden=false;
+ g.innerHTML=`<div class="card" style="margin-top:0;text-align:center"><div class="gtop"><b>🎡 Lucky Spin</b><button class="btn sm alt" id="gx">✕ बाहर</button></div>
+ <div id="wheel" style="font-size:90px;transition:transform 2s cubic-bezier(.1,.7,.2,1)">🎡</div><p class="sub">मुफ़्त स्पिन</p><div id="sres" style="font-size:20px;font-weight:900;min-height:28px"></div>
+ <button class="btn" id="go">SPIN</button></div>`;
+ $("#gx").onclick=gmenu;let deg=0;
+ $("#go").onclick=()=>{const pr=[0,0,25,50,100,100,200,500][Math.floor(Math.random()*8)];
+  deg+=1080+Math.floor(Math.random()*360);$("#wheel").style.transform=`rotate(${deg}deg)`;$("#go").disabled=true;$("#sres").textContent="";
+  setTimeout(()=>{$("#sres").textContent=pr?`🎉 ${pr} अंक!`:"इस बार कुछ नहीं 😅";$("#go").disabled=false},2100)}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;({quiz,ludo,spin})[b.dataset.play]()});
+
+/* gift animation */
+const _gift=gift;
+gift=function(n,name){const ok=_gift(n,name);if(ok){const em={Rose:"🌹",Diamond:"💎",Rocket:"🚀"}[name]||"🎁";const d=document.createElement("div");d.className="gift-fx";d.textContent=em;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}return ok};
+const _go=go;go=function(id){_go(id);if(id==="games")gmenu()};
+
+/* ===== SUPABASE LIVE ===== */
+const sb=supabase.createClient("https://yllufikuqnudfiryihzd.supabase.co","sb_publishable_kfsfh3HRcgB0nWrdAy6Ejw_JsAwJxjR");
+var mode="login",uid=null,poll=null,lastId=0;
+upd=function(){$$(".coins").forEach(e=>e.textContent=S.coins.toLocaleString("en-IN"))};
+async function loadProfile(){const{data}=await sb.from("profiles").select("name,coins").eq("id",uid).single();if(data){S.coins=data.coins;S.name=data.name}else toast("प्रोफ़ाइल नहीं मिली। SQL चला है?")}
+$("#getOtp").onclick=async()=>{const id=$("#idn").value.trim(),pw=$("#pw").value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)){toast("सही ईमेल डालें।");return}
+ if(pw.length<8){toast("पासवर्ड कम से कम 8 अक्षर का रखें।");return}
+ toast("कृपया रुकिए…");let r;
+ if(mode==="register"){r=await sb.auth.signUp({email:id,password:pw});if(!r.error&&!r.data.session){toast("ईमेल में लिंक गया है। उसे खोलकर फिर LOGIN करें।");return}}
+ else r=await sb.auth.signInWithPassword({email:id,password:pw});
+ if(r.error){toast(r.error.message);return}
+ uid=r.data.user.id;await loadProfile();enter(S.name)};
+rowHtml=function(r,i){return `<div class="room"><div class="av">${esc(r.n.slice(0,1))}</div><div><b>${esc(r.n)}</b><small>Host: ${esc(r.h)} · Max ${r.m} ${r.p?'<span class="lock">🔒 Private</span>':""}</small></div><button class="btn sm" data-join="${i}">JOIN</button></div>`};
+renderRooms=async function(){const{data}=await sb.from("rooms").select("*").eq("is_private",false).order("created_at",{ascending:false}).limit(30);
+ rooms=(data||[]).map(r=>({id:r.id,n:r.name,h:r.host_name||"Host",c:1,m:r.max_players,p:r.is_private}));
+ const h=rooms.length?rooms.map(rowHtml).join(""):'<p class="sub">अभी कोई रूम नहीं। पहला रूम बनाइए!</p>';
+ $("#roomList").innerHTML=h;$("#homeRooms").innerHTML=rooms.slice(0,3).map(rowHtml).join("")||h};
+async function pull(){if(!S.room)return;const{data}=await sb.from("messages").select("id,author,body").eq("room_id",S.room.id).gt("id",lastId).order("id").limit(50);(data||[]).forEach(m=>{say(m.author||"?",m.body);lastId=m.id})}
+join=function(i){const r=rooms[i];if(!r)return;S.room=r;S.mic=false;r.c=1;$("#rtitle").textContent=r.n;$("#chat").innerHTML="";lastId=0;draw();go("room");pull();clearInterval(poll);poll=setInterval(pull,3000)};
+$("#create").onclick=async()=>{const n=$("#rname").value.trim()||S.name+" का रूम";
+ const{data,error}=await sb.from("rooms").insert({name:n,host_id:uid,host_name:S.name,max_players:S.max,is_private:S.vis==="Private"}).select().single();
+ if(error){toast(error.message);return}$("#rname").value="";
+ rooms.unshift({id:data.id,n:data.name,h:S.name,c:1,m:data.max_players,p:data.is_private});join(0);renderRooms()};
+$("#leave").onclick=()=>{clearInterval(poll);S.room=null;renderRooms();go("rooms")};
+async function sendMsg2(){const m=$("#msg").value.trim();if(!m||!S.room)return;$("#msg").value="";
+ const{error}=await sb.from("messages").insert({room_id:S.room.id,user_id:uid,body:m,author:S.name});if(error)toast(error.message);else pull()}
+$("#send").onclick=sendMsg2;$("#msg").onkeydown=e=>{if(e.key==="Enter")sendMsg2()};
+gift=async function(n,name){const{data,error}=await sb.rpc("send_gift",{amount:n});
+ if(error){toast(/enough/.test(error.message)?"Coins कम हैं।":error.message);return false}
+ S.coins=data;upd();toast(name+" गिफ्ट भेजा");
+ const em={Rose:"🌹",Diamond:"💎",Rocket:"🚀"}[name]||"🎁",d=document.createElement("div");d.className="gift-fx";d.textContent=em;document.body.appendChild(d);setTimeout(()=>d.remove(),1400);return true};
+$("#rgift").onclick=async()=>{if(await gift(100,"Rose"))say(S.name,"🌹 Rose भेजा!")};
+$("#logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.getSession().then(async({data})=>{if(data.session){uid=data.session.user.id;await loadProfile();enter(S.name)}});
+
+upd();
+</script>
+</body></html>
