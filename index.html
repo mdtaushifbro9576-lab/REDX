@@ -98,6 +98,9 @@ nav .mid small{color:#fff}
 .lb:last-child{border:0}.lb .no{width:24px;font-weight:900;color:#ff8399}
 .lb>div:nth-child(3){flex:1}
 .vip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;background:#3a1c05;color:#ffc65a;border:1px solid #7a5217}
+.pick{position:fixed;inset:0;background:#000b;z-index:40;display:grid;align-items:end}
+.pick>div{background:#150e16;border-top:1px solid #5a2a3f;border-radius:22px 22px 0 0;padding:18px;max-height:70vh;overflow:auto}
+.hide{background:#3a1220!important}
 </style></head>
 <body>
 
@@ -172,20 +175,49 @@ nav .mid small{color:#fff}
   <div id="gplay" hidden></div>
  </section>
 
- <section class="scr" id="gifts" hidden><div class="card" style="margin-top:0"><h3>Virtual Gifts</h3><p class="sub">डेमो गिफ्ट — असली coins का लेनदेन सर्वर से होगा।</p><div class="game-grid">
-  <button data-gift="100|Rose">🌹<b>Rose · 100</b></button><button data-gift="500|Diamond">💎<b>Diamond · 500</b></button><button data-gift="1000|Rocket">🚀<b>Rocket · 1,000</b></button></div></div></section>
+ <section class="scr" id="gifts" hidden><div class="card" style="margin-top:0"><h3>Gift Shop</h3><p class="sub">गिफ्ट किसी को भेजने के लिए: मैसेज में उस इंसान की चैट खोलिए, फिर 🎁 दबाइए।</p><div class="game-grid" id="giftgrid"></div></div></section>
 
  <section class="scr" id="profile" hidden><div class="card" style="margin-top:0"><h3>My Profile</h3>
   <div style="display:flex;align-items:center;gap:12px;margin:16px 0"><div class="av" id="pav">RX</div><div><b id="pname">Guest</b><div class="sub">Demo profile · VIP 0</div></div></div>
   <p>Demo Coins: <b class="coins">2,500</b></p>
   <button class="btn alt" id="addc" hidden>+500 DEMO COINS</button>
+  <button class="btn" id="adminbtn" data-go="admin" hidden>🛠 ADMIN PANEL</button>
   <button class="btn alt" id="logout">LOGOUT</button></div></section>
+
+ <section class="scr" id="msgs" hidden>
+  <div class="card" style="margin-top:0"><h3>लोग ढूँढें</h3>
+   <div class="row"><input id="psearch" placeholder="नाम लिखें…" maxlength="30"><button class="btn sm" id="pgo">खोजें</button></div>
+   <div id="plist" style="margin-top:8px"></div></div>
+  <div class="sec"><h3>बातचीत</h3><span>MESSAGES</span></div>
+  <div class="card" style="margin-top:0" id="convos"><p class="sub">अभी कोई बातचीत नहीं। ऊपर किसी को खोजकर मैसेज भेजिए।</p></div>
+ </section>
+
+ <section class="scr" id="dm" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><h3 id="dmname"></h3><span class="sub" id="dmsub"></span></div><button class="btn sm alt" id="dmback">← वापस</button></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm alt" id="dmfollow" style="flex:1;padding:12px">➕ Follow</button><button class="btn sm" id="dmgift" style="flex:1;padding:12px">🎁 गिफ्ट भेजें</button></div>
+  <div class="card" style="margin-top:12px;padding:12px"><div class="chat" id="dmchat" style="height:300px"></div>
+   <div class="row"><input id="dmmsg" placeholder="मैसेज लिखें…" maxlength="300"><button class="btn sm" id="dmsend">SEND</button></div></div>
+ </section>
+
+ <section class="scr" id="admin" hidden>
+  <div class="card" style="margin-top:0"><h3>🛠 Admin Panel</h3><p class="sub">सिर्फ़ आपके अकाउंट को दिखता है।</p>
+   <label>नया गिफ्ट · नाम</label><input id="gn" maxlength="20" placeholder="जैसे Crown">
+   <label>इमोजी</label><input id="ge" maxlength="4" placeholder="👑">
+   <label>कीमत (coins)</label><input id="gp" type="number" min="1" placeholder="2000">
+   <button class="btn" id="gadd">गिफ्ट जोड़ें</button></div>
+  <div class="sec"><h3>मौजूदा गिफ्ट</h3><span>HIDE</span></div>
+  <div class="card" style="margin-top:0" id="gadminlist"></div>
+  <div class="sec"><h3>Coins दें</h3><span>USER</span></div>
+  <div class="card" style="margin-top:0"><label>यूज़र का नाम खोजें</label>
+   <div class="row"><input id="cu" placeholder="नाम"><button class="btn sm" id="cgo">खोजें</button></div><div id="culist"></div>
+   <label>कितने coins</label><input id="ca" type="number" min="1" placeholder="1000"></div>
+ </section>
 </main>
 
 <nav>
  <button data-go="home" class="on">🏠<small>Home</small></button>
- <button data-go="games">🎮<small>Games</small></button>
- <button data-go="rooms" class="mid">🎙️<small>Rooms</small></button>
+ <button data-go="rooms">🎙️<small>Rooms</small></button>
+ <button data-go="msgs" class="mid">💬<small>Messages</small></button>
  <button data-go="gifts">🎁<small>Gifts</small></button>
  <button data-go="profile">👤<small>Profile</small></button>
 </nav>
@@ -351,6 +383,61 @@ gift=async function(n,name){const{data,error}=await sb.rpc("send_gift",{amount:n
 $("#rgift").onclick=async()=>{if(await gift(100,"Rose"))say(S.name,"🌹 Rose भेजा!")};
 $("#logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.getSession().then(async({data})=>{if(data.session){uid=data.session.user.id;await loadProfile();enter(S.name)}});
+
+/* ===== PART 1: people, DM, gifts, admin ===== */
+let ME_ADMIN=false,GIFTS=[],peer=null,dmLast=0,dmPoll=null;
+async function loadGifts(){const{data}=await sb.from("gifts").select("*").eq("active",true).order("price");GIFTS=data||[];
+ $("#giftgrid").innerHTML=GIFTS.map(g=>`<button disabled style="opacity:1">${esc(g.emoji)}<b>${esc(g.name)} · ${g.price}</b></button>`).join("")||'<p class="sub">अभी कोई गिफ्ट नहीं।</p>';
+ $("#gadminlist").innerHTML=GIFTS.map(g=>`<div class="room"><div class="av">${esc(g.emoji)}</div><div><b>${esc(g.name)}</b><small>${g.price} coins</small></div><button class="btn sm alt" data-hide="${g.id}">छुपाएँ</button></div>`).join("")}
+async function loadAdmin(){const{data}=await sb.from("profiles").select("is_admin").eq("id",uid).single();ME_ADMIN=!!(data&&data.is_admin);$("#adminbtn").hidden=!ME_ADMIN}
+async function findPeople(q,box,cb){const{data,error}=await sb.from("public_profiles").select("id,name").ilike("name","%"+q.replace(/[%_]/g,"")+"%").neq("id",uid).limit(15);
+ if(error){toast(error.message);return}
+ box.innerHTML=(data||[]).map(p=>`<div class="room"><div class="av">${esc(p.name.slice(0,2).toUpperCase())}</div><div><b>${esc(p.name)}</b></div><button class="btn sm" data-p="${p.id}|${esc(p.name)}">${cb}</button></div>`).join("")||'<p class="sub">कोई नहीं मिला।</p>'}
+async function loadConvos(){const{data}=await sb.from("dms").select("sender,receiver,body,created_at").order("created_at",{ascending:false}).limit(100);
+ const seen={};(data||[]).forEach(m=>{const o=m.sender===uid?m.receiver:m.sender;if(!seen[o])seen[o]=m});const ids=Object.keys(seen);
+ if(!ids.length)return;const{data:ps}=await sb.from("public_profiles").select("id,name").in("id",ids);
+ $("#convos").innerHTML=(ps||[]).map(p=>`<div class="room"><div class="av">${esc(p.name.slice(0,2).toUpperCase())}</div><div><b>${esc(p.name)}</b><small>${esc(seen[p.id].body.slice(0,40))}</small></div><button class="btn sm" data-p="${p.id}|${esc(p.name)}">खोलें</button></div>`).join("")}
+async function openDM(id,name){peer={id,name};dmLast=0;$("#dmname").textContent=name;$("#dmchat").innerHTML="";go("dm");
+ const{data}=await sb.from("follows").select("followee").eq("follower",uid).eq("followee",id);$("#dmfollow").textContent=(data&&data.length)?"✅ Following":"➕ Follow";
+ await pullDM();clearInterval(dmPoll);dmPoll=setInterval(pullDM,3000)}
+async function pullDM(){if(!peer)return;const{data}=await sb.from("dms").select("id,sender,body").or(`and(sender.eq.${uid},receiver.eq.${peer.id}),and(sender.eq.${peer.id},receiver.eq.${uid})`).gt("id",dmLast).order("id").limit(50);
+ (data||[]).forEach(m=>{const c=$("#dmchat");c.insertAdjacentHTML("beforeend",`<div><b>${m.sender===uid?"आप":esc(peer.name)}:</b> ${esc(m.body)}</div>`);c.scrollTop=c.scrollHeight;dmLast=m.id})}
+async function sendDM(){const m=$("#dmmsg").value.trim();if(!m||!peer)return;$("#dmmsg").value="";
+ const{error}=await sb.from("dms").insert({sender:uid,receiver:peer.id,body:m});if(error)toast(error.message);else pullDM()}
+function pickGift(){if(!GIFTS.length){toast("अभी कोई गिफ्ट नहीं।");return}
+ const d=document.createElement("div");d.className="pick";
+ d.innerHTML=`<div><h3>${esc(peer.name)} को गिफ्ट</h3><div class="game-grid">${GIFTS.map(g=>`<button data-sg="${g.id}">${esc(g.emoji)}<b>${esc(g.name)} · ${g.price}</b></button>`).join("")}</div><button class="btn alt" id="pclose">बंद करें</button></div>`;
+ document.body.appendChild(d);d.onclick=async e=>{if(e.target===d||e.target.id==="pclose"){d.remove();return}
+  const b=e.target.closest("[data-sg]");if(!b)return;const g=GIFTS.find(x=>x.id==b.dataset.sg);d.remove();
+  const{data,error}=await sb.rpc("send_gift_to",{gift:g.id,to_user:peer.id});
+  if(error){toast(/enough/.test(error.message)?"Coins कम हैं।":error.message);return}
+  S.coins=data;upd();toast(g.name+" भेजा!");
+  await sb.from("dms").insert({sender:uid,receiver:peer.id,body:g.emoji+" "+g.name+" गिफ्ट भेजा"});pullDM();
+  const f=document.createElement("div");f.className="gift-fx";f.textContent=g.emoji;document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}}
+
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p){const[id,n]=b.dataset.p.split("|");openDM(id,n);return}
+ if(b.dataset.hide){const{error}=await sb.rpc("admin_hide_gift",{gid:+b.dataset.hide});if(error)toast(error.message);else{toast("छुपा दिया");loadGifts()}return}
+ if(b.dataset.cu){const[id,n]=b.dataset.cu.split("|"),a=parseInt($("#ca").value,10);if(!(a>0)){toast("सही संख्या डालें।");return}
+  const{error}=await sb.rpc("admin_add_coins",{to_user:id,amount:a});toast(error?error.message:a+" coins "+n+" को दिए");return}
+});
+$("#pgo").onclick=()=>{const q=$("#psearch").value.trim();if(q)findPeople(q,$("#plist"),"मैसेज")};
+$("#dmsend").onclick=sendDM;$("#dmmsg").onkeydown=e=>{if(e.key==="Enter")sendDM()};
+$("#dmback").onclick=()=>{clearInterval(dmPoll);peer=null;go("msgs");loadConvos()};
+$("#dmgift").onclick=pickGift;
+$("#dmfollow").onclick=async()=>{if(!peer)return;const f=$("#dmfollow").textContent.includes("Following");
+ const r=f?await sb.from("follows").delete().eq("follower",uid).eq("followee",peer.id):await sb.from("follows").insert({follower:uid,followee:peer.id});
+ if(r.error)toast(r.error.message);else $("#dmfollow").textContent=f?"➕ Follow":"✅ Following"};
+$("#gadd").onclick=async()=>{const n=$("#gn").value.trim(),em=$("#ge").value.trim()||"🎁",p=parseInt($("#gp").value,10);
+ if(!n||!(p>0)){toast("नाम और कीमत भरें।");return}
+ const{error}=await sb.rpc("admin_save_gift",{gname:n,gemoji:em,gprice:p});if(error){toast(error.message);return}
+ toast("गिफ्ट जुड़ गया");$("#gn").value=$("#ge").value=$("#gp").value="";loadGifts()};
+$("#cgo").onclick=()=>{const q=$("#cu").value.trim();if(q)findPeople(q,$("#culist"),"चुनें");
+ setTimeout(()=>$$("#culist button").forEach(x=>{x.dataset.cu=x.dataset.p;delete x.dataset.p;x.textContent="Coins दें"}),700)};
+
+const _go2=go;go=function(id){_go2(id);if(id==="msgs")loadConvos();if(id==="gifts"||id==="admin")loadGifts()};
+const _enter=enter;enter=function(n){_enter(n);loadAdmin();loadGifts()};
+$$("#rgift").forEach(x=>x.hidden=true);
 
 upd();
 </script>
