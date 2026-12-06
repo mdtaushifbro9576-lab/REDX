@@ -2,6 +2,8 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09070b"><title>RED X STORE</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RED X">
 <style>
 :root{--red:#ff3155;--red2:#a80d37;--bg:#09070b;--panel:#171019;--line:#4a2335;--muted:#b9aab5;--txt:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -164,7 +166,8 @@ nav .mid small{color:#fff}
   <div class="seats" id="seats"></div>
   <div style="display:flex;gap:8px"><button class="btn sm" id="mic" style="flex:1;padding:13px">🎤 माइक चालू करें</button><button class="btn sm alt" id="rgift" style="flex:1;padding:13px">🌹 Rose · 100</button></div>
   <div class="card" style="margin-top:14px;padding:12px"><div class="chat" id="chat"></div>
-   <div class="row"><input id="msg" placeholder="मैसेज लिखें…" maxlength="120"><button class="btn sm" id="send">SEND</button></div></div>
+   <div id="rtray" class="game-grid" style="display:none;grid-template-columns:repeat(6,1fr);max-height:150px;overflow:auto;margin-bottom:8px"></div>
+   <div class="row"><button class="btn sm alt" id="rebtn" style="padding:10px 12px">😊</button><input id="msg" placeholder="मैसेज लिखें…" maxlength="120"><button class="btn sm" id="send">SEND</button></div></div>
   <p class="sub" style="font-size:11px;margin-top:10px">डेमो: असली voice और दूसरे लोग सर्वर जुड़ने के बाद आएँगे।</p>
  </section>
 
@@ -178,15 +181,16 @@ nav .mid small{color:#fff}
  <section class="scr" id="gifts" hidden><div class="card" style="margin-top:0"><h3>Gift Shop</h3><p class="sub">गिफ्ट किसी को भेजने के लिए: मैसेज में उस इंसान की चैट खोलिए, फिर 🎁 दबाइए।</p><div class="game-grid" id="giftgrid"></div></div></section>
 
  <section class="scr" id="profile" hidden><div class="card" style="margin-top:0"><h3>My Profile</h3>
-  <div style="display:flex;align-items:center;gap:12px;margin:16px 0"><div class="av" id="pav">RX</div><div><b id="pname">Guest</b><div class="sub">Demo profile · VIP 0</div></div></div>
-  <p>Demo Coins: <b class="coins">2,500</b></p>
+  <div style="display:flex;align-items:center;gap:12px;margin:16px 0"><div class="av" id="pav">RX</div><div><b id="pname">Guest</b><div class="sub">मेरी ID: <b id="myid" style="color:#ff8399;user-select:all">…</b></div></div></div>
+  <p>Coins: <b class="coins">2,500</b> &nbsp; <span class="vip" id="mylvl">Lv.1</span></p>
+  <button class="btn" id="daily">🎁 Daily Bonus लें</button>
   <button class="btn alt" id="addc" hidden>+500 DEMO COINS</button>
   <button class="btn" id="adminbtn" data-go="admin" hidden>🛠 ADMIN PANEL</button>
   <button class="btn alt" id="logout">LOGOUT</button></div></section>
 
  <section class="scr" id="msgs" hidden>
-  <div class="card" style="margin-top:0"><h3>लोग ढूँढें</h3>
-   <div class="row"><input id="psearch" placeholder="नाम लिखें…" maxlength="30"><button class="btn sm" id="pgo">खोजें</button></div>
+  <div class="card" style="margin-top:0"><h3>लोग ढूँढें (ID से भी)</h3>
+   <div class="row"><input id="psearch" placeholder="नाम या ID लिखें…" maxlength="30"><button class="btn sm" id="pgo">खोजें</button></div>
    <div id="plist" style="margin-top:8px"></div></div>
   <div class="sec"><h3>बातचीत</h3><span>MESSAGES</span></div>
   <div class="card" style="margin-top:0" id="convos"><p class="sub">अभी कोई बातचीत नहीं। ऊपर किसी को खोजकर मैसेज भेजिए।</p></div>
@@ -196,7 +200,8 @@ nav .mid small{color:#fff}
   <div style="display:flex;justify-content:space-between;align-items:center"><div><h3 id="dmname"></h3><span class="sub" id="dmsub"></span></div><button class="btn sm alt" id="dmback">← वापस</button></div>
   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm alt" id="dmfollow" style="flex:1;padding:12px">➕ Follow</button><button class="btn sm" id="dmgift" style="flex:1;padding:12px">🎁 गिफ्ट भेजें</button></div>
   <div class="card" style="margin-top:12px;padding:12px"><div class="chat" id="dmchat" style="height:300px"></div>
-   <div class="row"><input id="dmmsg" placeholder="मैसेज लिखें…" maxlength="300"><button class="btn sm" id="dmsend">SEND</button></div></div>
+   <div id="etray" class="game-grid" style="display:none;grid-template-columns:repeat(6,1fr);max-height:150px;overflow:auto;margin-bottom:8px"></div>
+   <div class="row"><button class="btn sm alt" id="ebtn" style="padding:10px 12px">😊</button><input id="dmmsg" placeholder="मैसेज लिखें…" maxlength="300"><button class="btn sm" id="dmsend">SEND</button></div></div>
  </section>
 
  <section class="scr" id="admin" hidden>
@@ -207,10 +212,33 @@ nav .mid small{color:#fff}
    <button class="btn" id="gadd">गिफ्ट जोड़ें</button></div>
   <div class="sec"><h3>मौजूदा गिफ्ट</h3><span>HIDE</span></div>
   <div class="card" style="margin-top:0" id="gadminlist"></div>
-  <div class="sec"><h3>Coins दें</h3><span>USER</span></div>
-  <div class="card" style="margin-top:0"><label>यूज़र का नाम खोजें</label>
-   <div class="row"><input id="cu" placeholder="नाम"><button class="btn sm" id="cgo">खोजें</button></div><div id="culist"></div>
-   <label>कितने coins</label><input id="ca" type="number" min="1" placeholder="1000"></div>
+  <div class="sec"><h3>कस्टम इमोजी</h3><span>UPLOAD</span></div>
+  <div class="card" style="margin-top:0"><label>इमोजी का नाम</label><input id="en" maxlength="20" placeholder="जैसे fire">
+   <label>तस्वीर चुनें (PNG/GIF, छोटी)</label><input id="ef" type="file" accept="image/png,image/gif,image/webp">
+   <button class="btn" id="eadd">इमोजी जोड़ें</button><div id="eadmin" style="margin-top:10px"></div></div>
+  <div class="sec"><h3>Daily Bonus</h3><span>SET</span></div>
+  <div class="card" style="margin-top:0"><label>रोज़ कितने coins मिलें</label><input id="bonusamt" type="number" min="0" placeholder="200"><button class="btn" id="bonusset">सेट करें</button></div>
+  <div class="sec"><h3>Coins दें</h3><span>ID से</span></div>
+  <div class="card" style="margin-top:0"><label>यूज़र की ID</label><input id="cuid" inputmode="numeric" placeholder="जैसे 100002">
+   <label>कितने coins</label><input id="ca" type="number" min="1" placeholder="1000">
+   <button class="btn" id="cgive">COINS भेजें</button></div>
+ </section>
+
+ <section class="scr" id="user" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn sm alt" id="uback">← वापस</button></div>
+  <div class="card" style="text-align:center">
+   <div class="av" id="uav" style="width:88px;height:88px;border-radius:50%;font-size:28px;margin:0 auto"></div>
+   <h2 id="uname" style="margin-top:10px"></h2>
+   <div style="margin-top:6px"><span class="vip" id="ulvl"></span></div>
+   <div class="sub" style="margin-top:8px">ID: <b id="uid" style="color:#ff8399"></b> <button class="btn sm alt" id="ucopy" style="padding:4px 10px;font-size:11px">कॉपी</button></div>
+  </div>
+  <div class="sec"><h3>Gift Wall</h3><span>मिले गिफ्ट</span></div>
+  <div class="card" style="margin-top:0" id="uwall"><p class="sub">अभी कोई गिफ्ट नहीं।</p></div>
+  <div style="display:flex;gap:8px;margin-top:16px;position:sticky;bottom:92px">
+   <button class="btn sm alt" id="ufollow" style="flex:1;padding:14px">➕ Follow</button>
+   <button class="btn sm" id="ugift" style="flex:1;padding:14px">🎁 Gift</button>
+   <button class="btn sm" id="uchat" style="flex:1;padding:14px;background:linear-gradient(100deg,#3b82f6,#1d4fb5)">💬 Chat</button>
+  </div>
  </section>
 </main>
 
@@ -222,6 +250,7 @@ nav .mid small{color:#fff}
  <button data-go="profile">👤<small>Profile</small></button>
 </nav>
 </div>
+<button id="install" hidden style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 60px);right:12px;z-index:30;padding:10px 14px;border-radius:12px;background:linear-gradient(100deg,#ff3155,#a70d37);color:#fff;font-weight:900;font-size:12px;box-shadow:0 8px 24px #ff315566">📲 Install App</button>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
@@ -352,7 +381,7 @@ const _go=go;go=function(id){_go(id);if(id==="games")gmenu()};
 const sb=supabase.createClient("https://yllufikuqnudfiryihzd.supabase.co","sb_publishable_kfsfh3HRcgB0nWrdAy6Ejw_JsAwJxjR");
 var mode="login",uid=null,poll=null,lastId=0;
 upd=function(){$$(".coins").forEach(e=>e.textContent=S.coins.toLocaleString("en-IN"))};
-async function loadProfile(){const{data}=await sb.from("profiles").select("name,coins").eq("id",uid).single();if(data){S.coins=data.coins;S.name=data.name}else toast("प्रोफ़ाइल नहीं मिली। SQL चला है?")}
+async function loadProfile(){const{data}=await sb.from("profiles").select("name,coins,uid_num").eq("id",uid).single();if(data){S.coins=data.coins;S.name=data.name;S.num=data.uid_num;const m=document.getElementById("myid");if(m)m.textContent=data.uid_num}else toast("प्रोफ़ाइल नहीं मिली। SQL चला है?")}
 $("#getOtp").onclick=async()=>{const id=$("#idn").value.trim(),pw=$("#pw").value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)){toast("सही ईमेल डालें।");return}
  if(pw.length<8){toast("पासवर्ड कम से कम 8 अक्षर का रखें।");return}
@@ -390,9 +419,9 @@ async function loadGifts(){const{data}=await sb.from("gifts").select("*").eq("ac
  $("#giftgrid").innerHTML=GIFTS.map(g=>`<button disabled style="opacity:1">${esc(g.emoji)}<b>${esc(g.name)} · ${g.price}</b></button>`).join("")||'<p class="sub">अभी कोई गिफ्ट नहीं।</p>';
  $("#gadminlist").innerHTML=GIFTS.map(g=>`<div class="room"><div class="av">${esc(g.emoji)}</div><div><b>${esc(g.name)}</b><small>${g.price} coins</small></div><button class="btn sm alt" data-hide="${g.id}">छुपाएँ</button></div>`).join("")}
 async function loadAdmin(){const{data}=await sb.from("profiles").select("is_admin").eq("id",uid).single();ME_ADMIN=!!(data&&data.is_admin);$("#adminbtn").hidden=!ME_ADMIN}
-async function findPeople(q,box,cb){const{data,error}=await sb.from("public_profiles").select("id,name").ilike("name","%"+q.replace(/[%_]/g,"")+"%").neq("id",uid).limit(15);
+async function findPeople(q,box,cb){let qb=sb.from("public_profiles").select("id,name,uid_num").neq("id",uid).limit(15);qb=/^\d{4,}$/.test(q)?qb.eq("uid_num",q):qb.ilike("name","%"+q.replace(/[%_]/g,"")+"%");const{data,error}=await qb;
  if(error){toast(error.message);return}
- box.innerHTML=(data||[]).map(p=>`<div class="room"><div class="av">${esc(p.name.slice(0,2).toUpperCase())}</div><div><b>${esc(p.name)}</b></div><button class="btn sm" data-p="${p.id}|${esc(p.name)}">${cb}</button></div>`).join("")||'<p class="sub">कोई नहीं मिला।</p>'}
+ box.innerHTML=(data||[]).map(p=>`<div class="room"><div class="av">${esc(p.name.slice(0,2).toUpperCase())}</div><div><b>${esc(p.name)}</b><small>ID: ${p.uid_num}</small></div><button class="btn sm" data-p="${p.id}|${esc(p.name)}">${cb}</button></div>`).join("")||'<p class="sub">कोई नहीं मिला।</p>'}
 async function loadConvos(){const{data}=await sb.from("dms").select("sender,receiver,body,created_at").order("created_at",{ascending:false}).limit(100);
  const seen={};(data||[]).forEach(m=>{const o=m.sender===uid?m.receiver:m.sender;if(!seen[o])seen[o]=m});const ids=Object.keys(seen);
  if(!ids.length)return;const{data:ps}=await sb.from("public_profiles").select("id,name").in("id",ids);
@@ -432,12 +461,98 @@ $("#gadd").onclick=async()=>{const n=$("#gn").value.trim(),em=$("#ge").value.tri
  if(!n||!(p>0)){toast("नाम और कीमत भरें।");return}
  const{error}=await sb.rpc("admin_save_gift",{gname:n,gemoji:em,gprice:p});if(error){toast(error.message);return}
  toast("गिफ्ट जुड़ गया");$("#gn").value=$("#ge").value=$("#gp").value="";loadGifts()};
-$("#cgo").onclick=()=>{const q=$("#cu").value.trim();if(q)findPeople(q,$("#culist"),"चुनें");
- setTimeout(()=>$$("#culist button").forEach(x=>{x.dataset.cu=x.dataset.p;delete x.dataset.p;x.textContent="Coins दें"}),700)};
+
 
 const _go2=go;go=function(id){_go2(id);if(id==="msgs")loadConvos();if(id==="gifts"||id==="admin")loadGifts()};
 const _enter=enter;enter=function(n){_enter(n);loadAdmin();loadGifts()};
 $$("#rgift").forEach(x=>x.hidden=true);
+
+/* ===== PART 2A: profile page, level, daily bonus ===== */
+let U=null;
+async function loadMine(){const{data}=await sb.from("profiles").select("coins,xp,uid_num,last_bonus").eq("id",uid).single();
+ if(data){S.coins=data.coins;upd();const l=Math.floor((data.xp||0)/100)+1;$("#mylvl").textContent="Lv."+l;
+  const today=new Date().toISOString().slice(0,10);$("#daily").disabled=(data.last_bonus===today);$("#daily").textContent=data.last_bonus===today?"✅ आज का बोनस ले लिया":"🎁 Daily Bonus लें"}}
+async function openUser(id,name){const{data}=await sb.from("public_profiles").select("id,name,uid_num,level").eq("id",id).single();
+ U={id,name:(data&&data.name)||name,num:data&&data.uid_num};
+ $("#uav").textContent=U.name.slice(0,2).toUpperCase();$("#uname").textContent=U.name;$("#ulvl").textContent="Lv."+((data&&data.level)||1);$("#uid").textContent=U.num||"";
+ const f=await sb.from("follows").select("followee").eq("follower",uid).eq("followee",id);$("#ufollow").textContent=(f.data&&f.data.length)?"✅ Following":"➕ Follow";
+ const w=await sb.rpc("user_gifts",{u:id});
+ $("#uwall").innerHTML=(w.data&&w.data.length)?'<div class="game-grid">'+w.data.map(g=>`<button disabled style="opacity:1">${esc(g.emoji)}<b>${esc(g.name)} ×${g.n}</b></button>`).join("")+"</div>":'<p class="sub">अभी कोई गिफ्ट नहीं।</p>';
+ $$(".scr").forEach(e=>e.hidden=e.id!=="user");scrollTo(0,0)}
+// tapping a person now opens their profile page (Chat button goes to DM)
+openDMold=openDM;
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.dataset.cu)return;e.stopImmediatePropagation();const[id,n]=b.dataset.p.split("|");openUser(id,n)},true);
+$("#uback").onclick=()=>go("msgs");
+$("#uchat").onclick=()=>{if(U)openDMold(U.id,U.name)};
+$("#ugift").onclick=async()=>{if(!U)return;peer={id:U.id,name:U.name};pickGift()};
+$("#ufollow").onclick=async()=>{if(!U)return;const f=$("#ufollow").textContent.includes("Following");
+ const r=f?await sb.from("follows").delete().eq("follower",uid).eq("followee",U.id):await sb.from("follows").insert({follower:uid,followee:U.id});
+ if(r.error)toast(r.error.message);else $("#ufollow").textContent=f?"➕ Follow":"✅ Following"};
+$("#ucopy").onclick=()=>{try{navigator.clipboard.writeText(String(U.num||""));toast("ID कॉपी हो गई")}catch(e){toast("ID: "+U.num)}};
+$("#daily").onclick=async()=>{const{data,error}=await sb.rpc("claim_daily");
+ if(error){toast(/already/.test(error.message)?"आज का बोनस ले चुके हैं।":error.message);return}
+ S.coins=data;upd();toast("🎉 Daily Bonus मिल गया!");loadMine()};
+$("#bonusset").onclick=async()=>{const a=parseInt($("#bonusamt").value,10);if(!(a>=0)){toast("सही संख्या डालें।");return}
+ const{error}=await sb.rpc("admin_set_bonus",{amount:a});toast(error?error.message:"Daily Bonus "+a+" coins सेट हुआ")};
+const _go3=go;go=function(id){_go3(id);if(id==="profile")loadMine()};
+const _enter3=enter;enter=function(n){_enter3(n);loadMine()};
+
+/* ===== PART 2B: custom emoji ===== */
+let CE=[];const NORMAL=["😀","😂","😍","🥰","😎","😭","😡","👍","🙏","🔥","❤️","💯","🎉","👏","😘","🤔","😴","🥳"];
+const EM=/^:ce(\d+):/;
+function bodyHtml(t){const m=String(t).match(/^:ce(\d+):$/);if(m){const e=CE.find(x=>x.id==m[1]);if(e)return `<img src="${esc(e.url)}" style="width:44px;height:44px;vertical-align:middle">`}return esc(t)}
+async function loadEmojis(){const{data}=await sb.from("custom_emojis").select("*").eq("active",true).order("id",{ascending:false});CE=data||[];
+ const tray=NORMAL.map(x=>`<button data-ei="${x}" style="font-size:22px;padding:6px">${x}</button>`).join("")+CE.map(e=>`<button data-ec="${e.id}" style="padding:4px"><img src="${esc(e.url)}" style="width:34px;height:34px"></button>`).join("");
+ $("#etray").innerHTML=tray;$("#rtray").innerHTML=tray;
+ $("#eadmin").innerHTML=CE.map(e=>`<div class="room"><img src="${esc(e.url)}" style="width:40px;height:40px"><div><b>${esc(e.name)}</b></div><button class="btn sm alt" data-ehide="${e.id}">छुपाएँ</button></div>`).join("")}
+function trayFor(kind){return kind==="dm"?{tray:$("#etray"),inp:$("#dmmsg"),send:()=>sendDM()}:{tray:$("#rtray"),inp:$("#msg"),send:()=>sendMsg2()}}
+$("#ebtn").onclick=()=>{const t=$("#etray");t.style.display=t.style.display==="none"?"grid":"none"};
+$("#rebtn").onclick=()=>{const t=$("#rtray");t.style.display=t.style.display==="none"?"grid":"none"};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ const inDM=!!b.closest("#etray"),inRoom=!!b.closest("#rtray");
+ if(b.dataset.ei&&(inDM||inRoom)){const t=trayFor(inDM?"dm":"room");t.inp.value+=b.dataset.ei;t.inp.focus();return}
+ if(b.dataset.ec&&(inDM||inRoom)){const t=trayFor(inDM?"dm":"room");t.inp.value=":ce"+b.dataset.ec+":";t.send();t.tray.style.display="none";return}
+ if(b.dataset.ehide){const{error}=await sb.rpc("admin_hide_emoji",{eid:+b.dataset.ehide});toast(error?error.message:"छुपा दिया");loadEmojis()}
+});
+// show emoji images in chats
+say=function(w,t){const c=$("#chat");c.insertAdjacentHTML("beforeend",`<div><b>${esc(w)}:</b> ${bodyHtml(t)}</div>`);c.scrollTop=c.scrollHeight};
+pullDM=async function(){if(!peer)return;const{data}=await sb.from("dms").select("id,sender,body").or(`and(sender.eq.${uid},receiver.eq.${peer.id}),and(sender.eq.${peer.id},receiver.eq.${uid})`).gt("id",dmLast).order("id").limit(50);
+ (data||[]).forEach(m=>{const c=$("#dmchat");c.insertAdjacentHTML("beforeend",`<div><b>${m.sender===uid?"आप":esc(peer.name)}:</b> ${bodyHtml(m.body)}</div>`);c.scrollTop=c.scrollHeight;dmLast=m.id})};
+$("#eadd").onclick=async()=>{const n=$("#en").value.trim(),f=$("#ef").files[0];
+ if(!n||!f){toast("नाम और तस्वीर दोनों चुनें।");return}
+ if(f.size>300000){toast("तस्वीर 300 KB से छोटी रखें।");return}
+ const ext=(f.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,""),path=Date.now()+"_"+Math.random().toString(36).slice(2,8)+"."+ext;
+ toast("अपलोड हो रहा है…");
+ const up=await sb.storage.from("emojis").upload(path,f,{contentType:f.type});if(up.error){toast(up.error.message);return}
+ const url=sb.storage.from("emojis").getPublicUrl(path).data.publicUrl;
+ const{error}=await sb.rpc("admin_add_emoji",{ename:n,eurl:url});if(error){toast(error.message);return}
+ toast("इमोजी जुड़ गया!");$("#en").value="";$("#ef").value="";loadEmojis()};
+const _enter4=enter;enter=function(n){_enter4(n);loadEmojis()};
+
+/* admin: give coins by ID in one step */
+$("#cgive").onclick=async()=>{const num=$("#cuid").value.trim(),a=parseInt($("#ca").value,10);
+ if(!/^\d{4,}$/.test(num)){toast("सही ID डालें।");return}
+ if(!(a>0)){toast("coins की सही संख्या डालें।");return}
+ const f=await sb.from("public_profiles").select("id,name").eq("uid_num",num).single();
+ if(f.error||!f.data){toast("यह ID नहीं मिली।");return}
+ const{error}=await sb.rpc("admin_add_coins",{to_user:f.data.id,amount:a});
+ if(error){toast(error.message);return}
+ toast(a+" coins "+f.data.name+" को भेजे ✅");$("#cuid").value="";$("#ca").value=""};
+
+/* ===== PWA install ===== */
+let deferredPrompt=null;
+const isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!isStandalone){
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#install").hidden=false});
+ if(isIOS)$("#install").hidden=false;
+}
+window.addEventListener("appinstalled",()=>{$("#install").hidden=true;toast("Red X इंस्टॉल हो गया!")});
+$("#install").onclick=async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#install").hidden=true}
+ else if(isIOS)toast("Share दबाइए, फिर 'Add to Home Screen' चुनिए।");
+ else toast("ब्राउज़र के मेन्यू (⋮) में 'Install app' या 'Add to Home screen' चुनिए।")};
 
 upd();
 </script>
